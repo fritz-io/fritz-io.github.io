@@ -19,8 +19,6 @@ classes: wide
     <span aria-hidden="true">·</span>
     <a href="#meet">Upcoming talks</a>
     <span aria-hidden="true">·</span>
-    <a href="#media">Media</a>
-    <span aria-hidden="true">·</span>
     <a href="#publications">Publications</a>
   </nav>
 </section>
@@ -210,20 +208,6 @@ classes: wide
         </h3>
         <p>Milan, Italy</p>
       </div>
-    </article>
-  </div>
-</section>
-
-<section id="media" class="one-page-section" aria-labelledby="media-heading">
-  <h2 id="media-heading">Media</h2>
-
-  <div class="media-list">
-    <article class="media-entry">
-      <h3><a href="https://www.youtube.com/watch?v=1iFBZDvf3Pc">Online workshop recording: Space–Time Coercivity and Fast Solvers for Fractional Diffusion</a></h3>
-    </article>
-
-    <article class="media-entry">
-      <h3><a href="https://www.univie.ac.at/aktuelles/neue-professuren/detail/fritz-marvin" hreflang="de">Article on my research and tenure-track professorship at the University of Vienna.</a></h3>
     </article>
   </div>
 </section>
