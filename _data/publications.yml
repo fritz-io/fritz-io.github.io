@@ -33,6 +33,14 @@
   status: Submitted
   arxiv: https://arxiv.org/abs/2608.26297
 
+- id: sharp-cfl-stability-and-adaptivity-for-explicit-cahn-hilliard-time-stepping
+  category: preprint
+  title: Sharp CFL stability and adaptivity for explicit Cahn–Hilliard time stepping
+  authors:
+  - Fritz, M.
+  year: 2026
+  status: Submitted
+
 - id: sparse-fidelity-feedback-and-spectral-design-for-cahn-hilliard-image-inpainting
   category: preprint
   title: Sparse fidelity feedback and spectral design for Cahn–Hilliard image inpainting
