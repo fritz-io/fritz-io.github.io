@@ -70,12 +70,14 @@
   arxiv: https://arxiv.org/abs/2609.07938
 
 - id: on-the-well-posedness-of-the-3d-navier-stokes-equations-with-distributed-relaxation-viscosity
-  category: preprint
+  category: article
   title: On the well-posedness of the 3D Navier–Stokes equations with distributed relaxation viscosity
   authors:
   - Fritz, M.
-  year: 2026
-  status: Submitted
+  year: 2027
+  status: to appear
+  venue: Communications on Pure and Applied Analysis
+  journal: https://www.aimsciences.org/cpaa
 
 - id: a-semiconvex-counterexample-to-energy-monotonicity-for-time-fractional-gradient-flows
   category: preprint
