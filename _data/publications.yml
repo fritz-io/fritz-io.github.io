@@ -50,12 +50,14 @@
   status: Submitted
 
 - id: a-gronwall-framework-for-order-perturbations-in-multi-term-fractional-differential-equations
-  category: preprint
+  category: article
   title: A Gronwall framework for order perturbations in multi-term fractional differential equations
   authors:
   - Fritz, M.
-  year: 2026
-  status: Submitted
+  year: 2027
+  status: to appear
+  venue: Journal of Mathematical Analysis and Applications
+  journal: https://www.sciencedirect.com/journal/journal-of-mathematical-analysis-and-applications
 
 - id: subdiffusive-grain-growth
   category: article
@@ -169,7 +171,7 @@
   - Trautwein, D.
   year: 2027
   status: To appear
-  venue: Numerical Mathematics and Advanced Applications
+  venue: Numerical Mathematics and Advanced Applications ENUMATH 2025
   journal: https://link.springer.com/book/10.1007/978-3-031-86173-4
   arxiv: https://arxiv.org/abs/2602.08791
 
