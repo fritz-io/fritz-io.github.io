@@ -55,8 +55,9 @@
   authors:
   - Fritz, M.
   year: 2027
-  status: to appear
+  status: Published
   venue: Journal of Mathematical Analysis and Applications
+  doi: https://doi.org/10.1016/j.jmaa.2026.131317
   journal: https://www.sciencedirect.com/journal/journal-of-mathematical-analysis-and-applications
 
 - id: subdiffusive-grain-growth
