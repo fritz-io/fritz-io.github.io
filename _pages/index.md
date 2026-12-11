@@ -74,7 +74,7 @@ classes: wide
     </figure>
   </article>
 
-  <article class="research-area">
+  <article class="research-area" id="feedback-stabilization">
     <div class="research-area__text">
       <h3>How much feedback does it take to stabilize a pattern?</h3>
       <p>
@@ -88,13 +88,28 @@ classes: wide
       {% include research-references.html topic="feedback-stabilization" %}
     </div>
     <figure class="research-figure">
-      <a href="#pub-cahn-hilliard-feedback">
-        <img src="{{ '/assets/images/IMG_2338.webp' | relative_url }}"
-             width="922" height="927"
-             alt="Controlled Cahn–Hilliard phase field with two phases separated by a nearly vertical interface."
-             loading="lazy" decoding="async">
-      </a>
-      <figcaption>A phase boundary under feedback control.</figcaption>
+      <div class="feedback-snapshots">
+        <span>
+          <img src="{{ '/assets/images/feedback-t0.png' | relative_url }}" width="132" height="132"
+               alt="A sharp vertical interface separates the blue and red phases." loading="lazy" decoding="async">
+          <i>t</i> = 0
+        </span>
+        <span>
+          <img src="{{ '/assets/images/feedback-t005.png' | relative_url }}" width="132" height="132"
+               alt="The left half is now turquoise and the right half orange. The contrast has weakened." loading="lazy" decoding="async">
+          <i>t</i> = 0.05
+        </span>
+        <span>
+          <img src="{{ '/assets/images/feedback-t1.png' | relative_url }}" width="132" height="132"
+               alt="The field is uniformly green and the interface is no longer visible." loading="lazy" decoding="async">
+          <i>t</i> = 1
+        </span>
+      </div>
+      <figcaption>
+        With 16 point actuators and feedback gain λ = 25, the phase field approaches
+        the uniform target <i>y</i> = 0 (green).
+        <a href="https://arxiv.org/html/2504.21150v1/x3.png">Full Figure 3</a>
+      </figcaption>
     </figure>
   </article>
 
