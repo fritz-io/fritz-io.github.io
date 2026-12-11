@@ -8,3 +8,6 @@ gradient-flows:
 feedback-stabilization:
   cahn-hilliard-feedback: Feedback stabilization and its discretization
   stabilization-to-trajectories-of-nonisothermal-cahn-hilliard-equations: Tracking nonisothermal trajectories
+tumor-vasculature:
+  modeling-and-simulation-of-vascular-tumors-embedded-in-evolving-capillary-networks: Simulating tumors in growing capillary networks
+  tumor-evolution: Phase-field models of tumor growth and angiogenesis

@@ -97,6 +97,30 @@ classes: wide
       <figcaption>A phase boundary under feedback control.</figcaption>
     </figure>
   </article>
+
+  <article class="research-area" id="tumor-vasculature">
+    <div class="research-area__text">
+      <h3>How do a tumor and its blood supply grow together?</h3>
+      <p>
+        When tumor cells run short of oxygen, they release signals that guide new
+        blood vessels toward them. We model the tumor as a three-dimensional
+        phase field and the vessels as a network of one-dimensional branches.
+        In our simulations, new branches change where nutrients reach the tissue,
+        and the tumor grows toward those sources.
+      </p>
+      <p class="research-keywords">Mathematical oncology · Angiogenesis · Mixed-dimensional models</p>
+      {% include research-references.html topic="tumor-vasculature" %}
+    </div>
+    <figure class="research-figure">
+      <a href="#pub-tumor-evolution">
+        <img src="{{ '/assets/images/modeling2.png' | relative_url }}"
+             width="1151" height="1113"
+             alt="Branching blood vessels surround and cross a three-dimensional tumor mass."
+             loading="lazy" decoding="async">
+      </a>
+      <figcaption>In the model, nutrients pass from the vessel network into the surrounding tissue.</figcaption>
+    </figure>
+  </article>
 </section>
 
 <section id="meet" class="one-page-section" aria-labelledby="meet-heading">
