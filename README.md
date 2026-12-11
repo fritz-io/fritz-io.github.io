@@ -58,18 +58,20 @@ in the research section, not paper records.
 
 ## Research references
 
-Edit `_data/research_papers.yml` to select papers for each research topic. Each
-list contains paper IDs from `_data/publications.yml`, never display numbers.
-A paper may appear under more than one topic. The selected references are shown
-in bibliography order, with automatically generated numbers and clickable links.
-The bibliography and research references share `_includes/publication-list.html`,
-so their numbering stays in sync when papers are added, reordered, or accepted.
-Hovering a reference shows its title; following it highlights the paper.
+Edit `_data/research_papers.yml` to select papers for each research question.
+Map each permanent publication ID to the short title readers see in the link.
+The homepage renders the links in bibliography order and appends the current
+paper number. Each link leads to the full bibliography entry.
 
-To add a new topic, add its ID list and include it below the topic description:
+```yaml
+feedback-stabilization:
+  cahn-hilliard-feedback: Feedback stabilization and its discretization
+```
+
+Include the matching group beneath the question in `_pages/index.md`:
 
 ```liquid
-{% include research-references.html topic="structure-preserving" %}
+{% include research-references.html topic="feedback-stabilization" %}
 ```
 
 ## Page-specific mathematics
@@ -91,9 +93,9 @@ with `bundle exec ruby test/publications_test.rb` after building the site.
 
 ## Site assets
 
-`assets/images/` contains the eight research figures, the profile photo, and the
-sharing-preview image used by the site. Research images are lazy-loaded; the
-publication lists are text-only. Active stylesheets and Academicons fonts also
+`assets/images/` contains research figures, the profile photo, and the
+sharing-preview image. The digit-morphogenesis panel links to Figure 1 of the
+versioned preprint on arXiv. Research images are lazy-loaded. Active stylesheets and Academicons fonts also
 live in `assets/`. Browser icons and their manifest live at the root.
 
 Keep old page redirects so existing links continue to work. Retired assets can

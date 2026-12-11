@@ -1,11 +1,10 @@
 {%- comment -%}
   One ordering and numbering implementation for the bibliography and citations.
-  Pass category to render full entries, or ids to render numbered reference links.
+  Pass category to render full entries, or references (ID to short title) to render paper links.
   Use built-in Jekyll/Liquid filters for GitHub Pages compatibility.
   Group sort levels explicitly; chained sorts need not be stable.
 {%- endcomment -%}
-{%- assign reference_separator = "" -%}
-{%- if include.ids -%}
+{%- if include.references -%}
   {%- assign categories = "preprint,article" | split: "," -%}
 {%- else -%}
   {%- assign categories = include.category | split: "," -%}
@@ -23,11 +22,11 @@
     {%- for author_group in author_groups -%}
       {%- assign papers = author_group.items | sort_natural: "title" -%}
       {%- for publication in papers -%}
-        {%- if include.ids -%}
+        {%- if include.references -%}
           {%- assign reference_id = publication.id | default: publication.title | slugify -%}
-          {%- if include.ids contains reference_id -%}
-            {{- reference_separator -}}<a href="#pub-{{ reference_id }}" title="{{ publication.title | escape }}" aria-label="Publication {{ publication_number }}: {{ publication.title | escape }}">{{ publication_number }}</a>
-            {%- assign reference_separator = ", " -%}
+          {%- assign short_title = include.references[reference_id] -%}
+          {%- if short_title -%}
+            <li><a href="#pub-{{ reference_id }}" title="{{ publication.title | escape }}">{{ short_title | escape }} [{{ publication_number }}]</a></li>
           {%- endif -%}
         {%- else -%}
           {%- include publication-card.html publication=publication number=publication_number -%}

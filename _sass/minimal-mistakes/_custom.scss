@@ -107,7 +107,7 @@ figure {
   color: $muted-text-color;
 }
 
-/* Research overview: text with a small two-image strip */
+/* Selected research questions and their figures */
 .research-area {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 18rem;
@@ -133,17 +133,20 @@ figure {
   line-height: 1.48;
 }
 
+.research-area__text .research-keywords {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  font-style: italic;
+}
 
 .research-area__text .research-references {
-  margin-top: 0.55rem;
+  margin: 0.65rem 0 0;
+  padding-left: 1.05rem;
   font-size: 0.8rem;
 }
 
-.research-references a {
-  display: inline-block;
-  min-width: 1.5em;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+.research-references li {
+  margin: 0.15rem 0;
 }
 
 .publication-entry:target,
@@ -154,48 +157,25 @@ figure {
   border-radius: $border-radius;
 }
 
-.research-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-  width: min(100%, 17.5rem);
-  max-width: 100%;
-  margin: 0 0 0 auto;
-  justify-self: end;
-}
-
 .research-figure {
-  min-width: 0;
-}
-
-.research-figure__canvas {
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-
+  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-
-  overflow: hidden;
-  padding: 0;
-  border: 1px solid $border-color;
-  border-radius: $border-radius;
-  background: mix($background-color, $border-color, 94%);
+  margin: 0;
 }
 
 .research-figure img {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-
-  object-fit: cover;
-  object-position: center;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 14rem;
+  margin: 0 auto;
 }
 
 .research-figure figcaption {
-  overflow-wrap: anywhere;
+  margin-top: 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
 }
 
 /* Upcoming events */
@@ -341,10 +321,8 @@ figure {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .research-gallery {
-    width: min(100%, 17.5rem);
-    max-width: 100%;
-    margin: 0.5rem auto 0;
+  .research-figure {
+    max-width: 22rem;
     justify-self: center;
   }
 }

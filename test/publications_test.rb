@@ -104,22 +104,24 @@ class PublicationsTest < Minitest::Test
     assert_equal topics.size, areas.size
     areas.each { |area| assert_equal 1, area.css(".research-references").size }
     assert_equal topics.keys.sort, @page.css(".research-references").map { |node| node["data-research-topic"] }.sort
-    topics.each do |topic, selected_ids|
+    topics.each do |topic, selected_papers|
+      selected_ids = selected_papers.keys
       refute_empty selected_ids
-      assert_equal selected_ids.uniq, selected_ids
       assert_empty selected_ids - ids
       references = @page.at_css(".research-references[data-research-topic='#{topic}']")
       links = references.css("a")
       assert_equal selected_ids.sort, links.map { |link| link["href"].delete_prefix("#pub-") }.sort
-      assert_equal "Selected papers: [#{links.map { |link| text(link) }.join(', ')}]", text(references)
+      assert_equal "Selected papers", references["aria-label"]
       links.each do |link|
         entry = @page.at_css(link["href"])
         refute_nil entry
         number = text(entry.at_css(".publication-entry__number")).delete("[]")
         title = text(entry.at_css(".publication-entry__title strong"))
-        assert_equal number, text(link)
+        id = link["href"].delete_prefix("#pub-")
+        label = selected_papers.fetch(id)
+        refute_empty label
+        assert_equal "#{label} [#{number}]", text(link)
         assert_equal title, link["title"]
-        assert_equal "Publication #{number}: #{title}", link["aria-label"]
       end
     end
   end
@@ -131,17 +133,21 @@ class PublicationsTest < Minitest::Test
       {"id" => "newer", "title" => "Newer article", "year" => 2024, "category" => "article"},
       {"id" => "preprint", "title" => "A preprint", "year" => 2025, "category" => "preprint"}
     ].map { |paper| paper.merge("authors" => ["Fritz, M."]) }
-    site.data["research_papers"] = {"example" => %w[older preprint]}
+    site.data["research_papers"] = {"example" => {"older" => "Earlier results", "preprint" => "New results"}}
     check = lambda do |expected|
       site.data["publications"] = records.shuffle(random: Random.new(42))
       template = Liquid::Template.parse('{% include research-references.html topic="example" %}<div id="bibliography">{% include publication-list.html category="preprint" %}{% include publication-list.html category="article" %}</div>')
       page = Nokogiri::HTML.fragment(template.render!(site.site_payload, registers: {site: site}))
       links = page.css(".research-references a")
-      assert_equal expected, links.to_h { |link| [link["href"], text(link).to_i] }
+      assert_equal expected.keys, links.map { |link| link["href"] }
       links.each do |link|
         entry = page.at_css(link["href"])
         refute_nil entry
-        assert_equal text(entry.at_css(".publication-entry__number")).delete("[]"), text(link)
+        number = expected.fetch(link["href"])
+        assert_equal "[#{number}]", text(entry.at_css(".publication-entry__number"))
+        id = link["href"].delete_prefix("#pub-")
+        label = site.data["research_papers"]["example"].fetch(id)
+        assert_equal "#{label} [#{number}]", text(link)
       end
     end
     check.call({"#pub-preprint" => 3, "#pub-older" => 1})

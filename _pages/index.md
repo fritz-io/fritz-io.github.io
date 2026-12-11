@@ -24,161 +24,78 @@ classes: wide
 </section>
 
 <section id="research" class="one-page-section" aria-labelledby="research-heading">
-  <h2 id="research-heading">Research</h2>
+  <h2 id="research-heading">Selected research questions</h2>
+
   <article class="research-area">
     <div class="research-area__text">
-      <h3>Structure-preserving discretization</h3>
+      <h3>What makes a tissue model form fingers?</h3>
       <p>
-        Many evolution equations encode conservation laws, energy dissipation,
-        positivity, or thermodynamic consistency. I study finite-element and
-        time-stepping methods that preserve these properties at the discrete level,
-        particularly for Cahn–Hilliard-type equations and coupled multiphysics models.
+        In a phase-field model of a digit-forming organoid, a nearly circular
+        patch of cells can develop finger-like protrusions. In my simulations,
+        increasing the strength of outward traction brings about this transition.
+        I use a finite element method that conserves mass and satisfies a discrete
+        energy inequality as the interface changes shape.
       </p>
-      {% include research-references.html topic="structure-preserving" %}
+      <p class="research-keywords">Phase-field models · Morphogenesis · Structure-preserving discretization</p>
+      {% include research-references.html topic="digit-morphogenesis" %}
     </div>
-
-    <div class="research-gallery" aria-label="Simulations for structure-preserving discretization">
-      <figure class="research-figure">
-        <a href="#pub-cahn-hilliard-biot-approximation">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/chb.png' | relative_url }}"
-              alt="Numerical simulation for the Cahn-Hilliard-Biot system in tumor growth"
-              loading="lazy"
-              decoding="async">
-          </span>
-        </a>
-      </figure>
-
-      <figure class="research-figure">
-        <a href="#pub-ohta-kawasaki">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/ohta-removebg-preview.png' | relative_url }}"
-              alt="Pattern-formation simulation for the Ohta–Kawasaki equation"
-              loading="lazy"
-              decoding="async">
-          </span>
-          </a>
-      </figure>
-    </div>
+    <figure class="research-figure">
+      <a href="https://arxiv.org/html/2606.12574v1#S4.F1">
+        <img src="{{ '/assets/images/traction-comparison.png' | relative_url }}"
+             width="324" height="104"
+             alt="At the same time step, a round patch develops short protrusions and then long radial arms as traction increases."
+             loading="lazy" decoding="async">
+      </a>
+      <figcaption>Three simulations at time step 60. Traction strength η increases from left to right (0, 0.75, 1).</figcaption>
+    </figure>
   </article>
 
   <article class="research-area">
     <div class="research-area__text">
-      <h3>Fractional, nonlocal, and stochastic equations</h3>
+      <h3>Can a gradient flow gain energy?</h3>
       <p>
-        Fractional derivatives and nonlocal operators describe memory, anomalous
-        diffusion, and long-range interactions. My work addresses well-posedness,
-        energy behaviour, order perturbations, random forcing, and computable
-        approximations for such models.
+        A classical gradient flow moves downhill in energy. What happens when its
+        motion also depends on its past? I constructed a time-fractional gradient
+        flow whose energy rises for part of its trajectory. In related work, we
+        showed how to include memory in the energy itself and recover a
+        dissipation law.
       </p>
-      {% include research-references.html topic="fractional-nonlocal-stochastic" %}
+      <p class="research-keywords">Fractional equations · Gradient flows · Memory effects</p>
+      {% include research-references.html topic="gradient-flows" %}
     </div>
-
-    <div class="research-gallery" aria-label="Simulations for fractional and nonlocal equations">
-      <figure class="research-figure">
-        <a href="#pub-subdiffusive-grain-growth">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/voronoi.png' | relative_url }}"
-              alt="Subdiffusive grain-growth simulation with a Voronoi-like structure"
-              loading="lazy"
-              decoding="async">
-          </span>
-          </a>
-      </figure>
-
-      <figure class="research-figure">
-        <a href="#pub-allen-cahn-jump-diffusion">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/jumpAC.png' | relative_url }}"
-              alt="Jump noise damage to the Allen-Cahn phase-field"
-              loading="lazy"
-              decoding="async">
-          </span>
-        </a>
-      </figure>
-    </div>
+    <figure class="research-figure">
+      <a href="#pub-a-semiconvex-counterexample-to-energy-monotonicity-for-time-fractional-gradient-flows">
+        <img src="{{ '/assets/images/energy-derivative.png' | relative_url }}"
+             width="1076" height="730"
+             alt="The energy derivative starts below zero, rises above it near time 0.34 and falls below it again near 0.66."
+             loading="lazy" decoding="async">
+      </a>
+      <figcaption>The energy increases while its derivative lies above zero.</figcaption>
+    </figure>
   </article>
 
   <article class="research-area">
     <div class="research-area__text">
-      <h3>Control, coupled systems, and nonlinear acoustics</h3>
+      <h3>How much feedback does it take to stabilize a pattern?</h3>
       <p>
-        I investigate feedback stabilization and numerical control for nonlinear
-        PDEs, together with coupled systems arising from flow, poroelasticity,
-        transport, and wave propagation. A recurring goal is to connect rigorous
-        stability analysis with implementable algorithms.
+        Suppose a phase boundary drifts away from a prescribed trajectory. Can
+        finitely many measurements and actuators bring it back? For the
+        Cahn–Hilliard equation, we give a condition on the feedback that makes
+        the tracking error decay exponentially. The same estimate carries over
+        to the discretized equation.
       </p>
-      {% include research-references.html topic="control-coupled-acoustics" %}
+      <p class="research-keywords">Feedback control · Stabilization · Numerical analysis</p>
+      {% include research-references.html topic="feedback-stabilization" %}
     </div>
-
-    <div class="research-gallery" aria-label="Simulations for control and coupled systems">
-      <figure class="research-figure">
-        <a href="#pub-cahn-hilliard-feedback">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/IMG_2338.webp' | relative_url }}"
-              alt="Controlled phase-field evolution for feedback stabilization of a Cahn–Hilliard equation"
-              loading="lazy"
-              decoding="async">
-          </span>
-        </a>
-      </figure>
-
-      <figure class="research-figure">
-        <a href="#pub-nonlinear-acoustics">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/blackstock4.png' | relative_url }}"
-              alt="Nonlinear acoustics in ultrasound"
-              loading="lazy"
-              decoding="async">
-          </span>
-        </a>
-      </figure>
-    </div>
-  </article>
-
-  <article class="research-area">
-    <div class="research-area__text">
-      <h3>Mathematical models in the life sciences</h3>
-      <p>
-        Phase-field, transport, tissue-mechanics, and vascular-network models make
-        it possible to study interacting biological processes across scales.
-        Applications include tumor evolution, angiogenesis, immunotherapy, digit
-        morphogenesis, and biological damage and repair.
-      </p>
-      {% include research-references.html topic="life-sciences" %}
-    </div>
-
-    <div class="research-gallery" aria-label="Simulations for mathematical life-science models">
-      <figure class="research-figure">
-        <a href="#pub-blood-flow-breast-tissue">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/1d0d3d.png' | relative_url }}"
-              alt="Mixed-dimensional blood flow model for tumor growth"
-              loading="lazy"
-              decoding="async">
-          </span>
-        </a>
-      </figure>
-
-      <figure class="research-figure">
-        <a href="#pub-tumor-evolution">
-          <span class="research-figure__canvas">
-            <img
-              src="{{ '/assets/images/modeling2.png' | relative_url }}"
-              alt="Angiogenesis"
-              loading="lazy"
-              decoding="async">
-          </span>
-        </a>
-      </figure>
-    </div>
+    <figure class="research-figure">
+      <a href="#pub-cahn-hilliard-feedback">
+        <img src="{{ '/assets/images/IMG_2338.webp' | relative_url }}"
+             width="922" height="927"
+             alt="Controlled Cahn–Hilliard phase field with two phases separated by a nearly vertical interface."
+             loading="lazy" decoding="async">
+      </a>
+      <figcaption>A phase boundary under feedback control.</figcaption>
+    </figure>
   </article>
 </section>
 
