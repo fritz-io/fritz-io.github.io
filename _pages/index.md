@@ -136,6 +136,30 @@ classes: wide
       <figcaption>In the model, nutrients pass from the vessel network into the surrounding tissue.</figcaption>
     </figure>
   </article>
+
+  <article class="research-area" id="structure-preserving-discretizations">
+    <div class="research-area__text">
+      <h3>Is a small numerical error enough?</h3>
+      <p>
+        The Cahn–Hilliard equation conserves mass and dissipates free energy.
+        I study how to preserve both properties at every time step. In our work
+        on high-order finite elements, we showed that a method can converge at
+        the expected rate and conserve mass exactly, yet introduce a defect in
+        the energy balance.
+      </p>
+      <p class="research-keywords">Structure-preserving discretizations · Mass conservation · Energy dissipation</p>
+      {% include research-references.html topic="structure-preserving-discretizations" %}
+    </div>
+    <figure class="research-figure">
+      <a href="https://arxiv.org/html/2602.08791v1#Ch0.F2">
+        <img src="{{ '/assets/images/phase-separation-energy.png' | relative_url }}"
+             width="600" height="450"
+             alt="Energy falls fastest in the Cahn–Hilliard–Darcy model (orange). The blue and green curves nearly coincide."
+             loading="lazy" decoding="async">
+      </a>
+      <figcaption>In these three simulations of phase separation, energy decreases at different rates while mass stays constant to machine precision.</figcaption>
+    </figure>
+  </article>
 </section>
 
 <section id="meet" class="one-page-section" aria-labelledby="meet-heading">

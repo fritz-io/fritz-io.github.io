@@ -11,3 +11,6 @@ feedback-stabilization:
 tumor-vasculature:
   modeling-and-simulation-of-vascular-tumors-embedded-in-evolving-capillary-networks: Simulating tumors in growing capillary networks
   tumor-evolution: Phase-field models of tumor growth and angiogenesis
+structure-preserving-discretizations:
+  high-order-conforming-finite-elements-for-the-cahn-hilliard-equation-relative-energy-stability-and-energy-defects: Energy defects in high-order finite elements
+  review-of-thermodynamic-structures-and-structure-preserving-discretisations-of-cahn-hilliard-type-models: Structure-preserving methods for phase separation
